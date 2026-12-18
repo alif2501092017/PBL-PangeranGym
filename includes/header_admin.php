@@ -24,8 +24,8 @@ if (
   <link href="<?= e(base_url('assets/style.css')) ?>" rel="stylesheet">
 </head>
 
-<body class="d-flex flex-column min-vh-100">
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-pg sticky-top shadow-sm">
+<body class="d-flex flex-column min-vh-100 admin-shell">
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-pg admin-navbar sticky-top">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="<?= e(base_url('admin/dashboard.php')) ?>">
         <img src="<?= e(base_url('assets/img/logopangeran.png')) ?>" alt="Logo" height="34" class="rounded">
@@ -53,14 +53,14 @@ if (
               <a class="nav-link <?= str_contains($cur, '/admin/fasilitas/') ? 'active fw-semibold' : '' ?>"
                 href="<?= e(base_url('admin/fasilitas/index.php')) ?>">Fasilitas</a>
             </li>
-          <li class="nav-item">
-            <a class="nav-link <?= str_contains($cur, '/admin/informasi/') ? 'active fw-semibold' : '' ?>"
-              href="<?= e(base_url('admin/informasi/index.php')) ?>">Informasi</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link <?= str_contains($cur, '/admin/pengingat/') ? 'active fw-semibold' : '' ?>"
-              href="<?= e(base_url('admin/pengingat/index.php')) ?>">Pengingat</a>
-          </li>
+            <li class="nav-item">
+              <a class="nav-link <?= str_contains($cur, '/admin/informasi/') ? 'active fw-semibold' : '' ?>"
+                href="<?= e(base_url('admin/informasi/index.php')) ?>">Informasi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link <?= str_contains($cur, '/admin/pengingat/') ? 'active fw-semibold' : '' ?>"
+                href="<?= e(base_url('admin/pengingat/index.php')) ?>">Pengingat</a>
+            </li>
           <?php endif; ?>
         </ul>
         <div class="d-flex align-items-center gap-2">
@@ -73,7 +73,7 @@ if (
       </div>
     </div>
   </nav>
-  <main class="container my-4 flex-grow-1">
+  <main class="container admin-main flex-grow-1">
     <?php if ($msg = flash('success')): ?>
       <div class="alert alert-success alert-dismissible fade show" role="alert">
         <?= e($msg) ?>

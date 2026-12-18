@@ -17,97 +17,90 @@ $recentPay = $koneksi->query(
      LIMIT 5"
 );
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-  <div>
-    <h1 class="h3 fw-bold mb-1">Dashboard Admin</h1>
-    <p class="text-secondary small mb-0">Ringkasan operasional keanggotaan &amp; pembayaran Pangeran Gym</p>
-  </div>
-  <div class="d-flex gap-2">
-    <a href="pembayaran/tunai.php" class="btn btn-pg btn-sm">+ Pembayaran Tunai</a>
-    <a href="pembayaran/index.php" class="btn btn-outline-light btn-sm">Verifikasi Pembayaran</a>
-  </div>
-</div>
+<section class="admin-dashboard" aria-labelledby="admin-dashboard-title">
+  <header class="admin-dashboard__header">
+    <div>
+      <p class="admin-dashboard__eyebrow">Pangeran Gym / Operasional</p>
+      <h1 id="admin-dashboard-title" class="admin-dashboard__title">Dashboard Admin</h1>
+    </div>
+    <div class="admin-dashboard__actions">
+      <a href="pembayaran/tunai.php" class="btn btn-admin-primary">Pembayaran Tunai</a>
+      <a href="pembayaran/index.php" class="btn btn-admin-secondary">Verifikasi</a>
+    </div>
+  </header>
 
-<div class="row g-3 mb-4">
-  <div class="col-6 col-lg-3">
-    <div class="card card-pg h-100">
-      <div class="card-body">
-        <div class="text-secondary small">Total Member</div>
-        <div class="fs-3 fw-bold mt-1"><?= $totMember ?></div>
-      </div>
-    </div>
+  <div class="admin-metrics" aria-label="Ringkasan operasional">
+    <a class="admin-metric" href="member/index.php">
+      <span class="admin-metric__label">Total Member</span>
+      <strong class="admin-metric__value"><?= $totMember ?></strong>
+      <span class="admin-metric__meta">Seluruh status keanggotaan</span>
+    </a>
+    <a class="admin-metric" href="member/index.php">
+      <span class="admin-metric__label">Member Aktif</span>
+      <strong class="admin-metric__value"><?= $aktifMember ?></strong>
+      <span class="admin-metric__meta">Memiliki masa aktif</span>
+    </a>
+    <a class="admin-metric admin-metric--priority" href="pembayaran/index.php">
+      <span class="admin-metric__label">Menunggu Verifikasi</span>
+      <strong class="admin-metric__value"><?= $pendingPay ?></strong>
+      <span class="admin-metric__meta">Butuh tindak lanjut</span>
+    </a>
+    <a class="admin-metric" href="member/index.php">
+      <span class="admin-metric__label">Jatuh Tempo</span>
+      <strong class="admin-metric__value"><?= $jatuhTempo ?></strong>
+      <span class="admin-metric__meta">Dalam 7 hari</span>
+    </a>
   </div>
-  <div class="col-6 col-lg-3">
-    <div class="card card-pg h-100">
-      <div class="card-body">
-        <div class="text-secondary small">Member Aktif</div>
-        <div class="fs-3 fw-bold text-success mt-1"><?= $aktifMember ?></div>
-      </div>
-    </div>
-  </div>
-  <div class="col-6 col-lg-3">
-    <div class="card card-pg h-100">
-      <div class="card-body">
-        <div class="text-secondary small">Menunggu Verifikasi</div>
-        <div class="fs-3 fw-bold text-warning mt-1"><?= $pendingPay ?></div>
-      </div>
-    </div>
-  </div>
-  <div class="col-6 col-lg-3">
-    <div class="card card-pg h-100">
-      <div class="card-body">
-        <div class="text-secondary small">Jatuh Tempo (&le; 7 Hari)</div>
-        <div class="fs-3 fw-bold text-danger mt-1"><?= $jatuhTempo ?></div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<div class="card card-pg">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <span class="fw-bold">Transaksi Pembayaran Terbaru</span>
-    <a href="pembayaran/index.php" class="small text-accent text-decoration-none">Lihat Semua &rarr;</a>
-  </div>
-  <div class="table-responsive">
-    <table class="table table-pg table-hover align-middle mb-0">
-      <thead>
-        <tr>
-          <th>No. Member</th>
-          <th>Nama</th>
-          <th>Paket</th>
-          <th>Total</th>
-          <th>Status</th>
-          <th>Tanggal</th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php if ($recentPay && $recentPay->num_rows > 0): ?>
-          <?php while ($r = $recentPay->fetch_assoc()): ?>
-            <tr>
-              <td><?= e($r['no_member']) ?></td>
-              <td><?= e($r['nama_member']) ?></td>
-              <td><?= e($r['nama_paket'] ?? ucfirst($r['jenis'])) ?></td>
-              <td><?= rupiah($r['total']) ?></td>
-              <td>
-                <?php
-                $badge = match ($r['status']) {
-                  'disetujui' => 'success',
-                  'ditolak' => 'danger',
-                  default => 'warning text-dark',
-                };
-                ?>
-                <span class="badge bg-<?= $badge ?>"><?= e(ucfirst($r['status'])) ?></span>
-              </td>
-              <td class="small text-secondary"><?= e($r['created_at']) ?></td>
-            </tr>
-          <?php endwhile; ?>
-        <?php else: ?>
+  <section class="admin-transactions" aria-labelledby="recent-transactions-title">
+    <header class="admin-transactions__header">
+      <div>
+        <p class="admin-transactions__eyebrow">Aktivitas terbaru</p>
+        <h2 id="recent-transactions-title">Transaksi Pembayaran</h2>
+      </div>
+      <a href="pembayaran/index.php" class="admin-transactions__link">Lihat Semua</a>
+    </header>
+    <div class="table-responsive admin-table-wrap">
+      <table class="table table-pg table-hover align-middle mb-0 admin-table">
+        <thead>
           <tr>
-            <td colspan="6" class="text-center text-secondary py-4">Belum ada transaksi pembayaran.</td>
+            <th>No. Member</th>
+            <th>Nama</th>
+            <th>Paket</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Tanggal</th>
           </tr>
-        <?php endif; ?>
-      </tbody>
-    </table>
-  </div>
-</div>
+        </thead>
+        <tbody>
+          <?php if ($recentPay && $recentPay->num_rows > 0): ?>
+            <?php while ($r = $recentPay->fetch_assoc()): ?>
+              <tr>
+                <td><?= e($r['no_member']) ?></td>
+                <td><?= e($r['nama_member']) ?></td>
+                <td><?= e($r['nama_paket'] ?? ucfirst($r['jenis'])) ?></td>
+                <td><?= rupiah($r['total']) ?></td>
+                <td>
+                  <?php
+                  $badge = match ($r['status']) {
+                    'disetujui' => 'success',
+                    'ditolak' => 'danger',
+                    default => 'warning text-dark',
+                  };
+                  ?>
+                  <span class="badge bg-<?= $badge ?>"><?= e(ucfirst($r['status'])) ?></span>
+                </td>
+                <td class="small text-secondary"><?= e($r['created_at']) ?></td>
+              </tr>
+            <?php endwhile; ?>
+          <?php else: ?>
+            <tr>
+              <td colspan="6" class="text-center text-secondary py-4">Belum ada transaksi pembayaran.</td>
+            </tr>
+          <?php endif; ?>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

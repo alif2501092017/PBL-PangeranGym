@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18",
+  "title": "Design System: Pangeran Gym",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Pangeran Red",
+        "canonical": "#d91f26",
+        "tonalRamp": [
+          "#651015",
+          "#86151b",
+          "#a51a20",
+          "#c51b22",
+          "#d91f26",
+          "#e53a40",
+          "#ef666a",
+          "#f39a9d"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary-hover",
+        "displayName": "Pangeran Red Deep",
+        "canonical": "#b7181e",
+        "tonalRamp": [
+          "#5d0b10",
+          "#7c1015",
+          "#99141a",
+          "#aa161c",
+          "#b7181e",
+          "#c82a30",
+          "#dd5559",
+          "#ed8588"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Shell Black",
+        "canonical": "#101010",
+        "tonalRamp": [
+          "#050505",
+          "#090909",
+          "#0d0d0d",
+          "#111111",
+          "#151515",
+          "#242424",
+          "#353535",
+          "#454545"
+        ]
+      },
+      "background-deep": {
+        "role": "neutral-deep",
+        "displayName": "Deep Black",
+        "canonical": "#090909",
+        "tonalRamp": [
+          "#020202",
+          "#050505",
+          "#080808",
+          "#0a0a0a",
+          "#101010",
+          "#1a1a1a",
+          "#252525",
+          "#303030"
+        ]
+      },
+      "surface": {
+        "role": "surface",
+        "displayName": "Graphite Surface",
+        "canonical": "#151515",
+        "tonalRamp": [
+          "#080808",
+          "#0d0d0d",
+          "#121212",
+          "#181818",
+          "#1e1e1e",
+          "#303030",
+          "#424242",
+          "#535353"
+        ]
+      },
+      "border": {
+        "role": "border",
+        "displayName": "Structural Border",
+        "canonical": "#383838",
+        "tonalRamp": [
+          "#121212",
+          "#1b1b1b",
+          "#242424",
+          "#2d2d2d",
+          "#363636",
+          "#4c4c4c",
+          "#626262",
+          "#787878"
+        ]
+      },
+      "muted": {
+        "role": "secondary-text",
+        "displayName": "Secondary Text",
+        "canonical": "#a0a0a0",
+        "tonalRamp": [
+          "#242424",
+          "#3d3d3d",
+          "#565656",
+          "#707070",
+          "#a9a9a9",
+          "#c0c0c0",
+          "#d8d8d8",
+          "#eeeeee"
+        ]
+      },
+      "text": {
+        "role": "text",
+        "displayName": "Primary Text",
+        "canonical": "#f5f5f5",
+        "tonalRamp": [
+          "#292929",
+          "#454545",
+          "#626262",
+          "#7f7f7f",
+          "#a0a0a0",
+          "#bdbdbd",
+          "#dcdcdc",
+          "#e6e6e6"
+        ]
+      },
+      "white": {
+        "role": "text-on-accent",
+        "displayName": "Pure White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#202020",
+          "#3d3d3d",
+          "#5a5a5a",
+          "#777777",
+          "#949494",
+          "#b3b3b3",
+          "#d8d8d8",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headlines only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and major page headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles and compact module headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Standard copy and form labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation, buttons, kicker text, and metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "form-focus",
+        "value": "0 0 0 0.2rem rgba(239,74,80,0.28)",
+        "purpose": "Red focus ring for form controls."
+      },
+      {
+        "name": "navigation-small",
+        "value": "0 0.125rem 0.25rem rgba(0,0,0,0.075)",
+        "purpose": "Small Bootstrap structural shadow for sticky navigation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "nav-link",
+        "value": "transform 0.25s ease",
+        "purpose": "Underline entrance on navigation hover and active states."
+      },
+      {
+        "name": "card-lift",
+        "value": "transform 0.25s ease, border-color 0.25s ease",
+        "purpose": "Information card hover."
+      },
+      {
+        "name": "image-reveal",
+        "value": "transform 0.4s ease",
+        "purpose": "Content image hover zoom."
+      }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "992px" },
+      { "name": "md", "value": "768px" },
+      { "name": "sm", "value": "767.98px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary uppercase gym action.",
+      "html": "<button class=\"ds-btn-primary\">DAFTAR MEMBER</button>",
+      "css": ".ds-btn-primary { background:#d91f26; color:#ffffff; border:1px solid #d91f26; border-radius:0; padding:9px 16px; font-family:'Muli',sans-serif; font-weight:800; letter-spacing:.04em; text-transform:uppercase; } .ds-btn-primary:hover,.ds-btn-primary:active { background:#b7181e; border-color:#b7181e; } .ds-btn-primary:focus-visible { outline:3px solid rgba(239,74,80,.35); outline-offset:2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary bordered gym action.",
+      "html": "<button class=\"ds-btn-outline\">LIHAT FASILITAS</button>",
+      "css": ".ds-btn-outline { background:transparent; color:#d91f26; border:1px solid #d91f26; border-radius:0; padding:8px 24px; font-family:'Muli',sans-serif; letter-spacing:.04em; text-transform:uppercase; } .ds-btn-outline:hover,.ds-btn-outline:active { background:#d91f26; color:#ffffff; } .ds-btn-outline:focus-visible { outline:3px solid rgba(239,74,80,.35); outline-offset:2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Default graphite dashboard module.",
+      "html": "<article class=\"ds-card\"><h3>STATUS MEMBERSHIP</h3><p>Aktif sampai 31 Desember 2026</p></article>",
+      "css": ".ds-card { background:#1e1e1e; color:#e6e6e6; border:1px solid #363636; border-radius:0; padding:24px; } .ds-card h3 { color:#ffffff; font-family:'Oswald',sans-serif; font-size:1.15rem; font-weight:500; text-transform:uppercase; }"
+    },
+    {
+      "name": "Form Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Dark text input for operational forms.",
+      "html": "<label class=\"ds-label\" for=\"ds-name\">Nama member</label><input class=\"ds-input\" id=\"ds-name\" placeholder=\"Masukkan nama\">",
+      "css": ".ds-label { display:block; margin-bottom:8px; color:#f5f5f5; font-family:'Muli',sans-serif; letter-spacing:.04em; text-transform:uppercase; } .ds-input { width:100%; background:#262626; color:#ffffff; border:1px solid #3d3d3d; border-radius:0; padding:8px 12px; } .ds-input::placeholder { color:#8a8a8a; } .ds-input:focus { border-color:#ef4a50; outline:0; box-shadow:0 0 0 .2rem rgba(239,74,80,.28); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Sticky role navigation with red active underline.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\">PANGERAN GYM</a><a class=\"ds-nav-link ds-nav-active\">Dashboard</a><a class=\"ds-nav-link\">Riwayat</a></nav>",
+      "css": ".ds-nav { display:flex; align-items:center; gap:16px; background:#090909; border-bottom:1px solid #383838; padding:12px 24px; } .ds-nav-brand,.ds-nav-link { color:#d4d4d4; font-family:'Muli',sans-serif; text-decoration:none; letter-spacing:.02em; } .ds-nav-link { position:relative; } .ds-nav-active,.ds-nav-link:hover { color:#ffffff; border-bottom:2px solid #d91f26; } .ds-nav-link:focus-visible { outline:2px solid #ef4a50; outline-offset:4px; }"
+    },
+    {
+      "name": "Alert",
+      "kind": "chip",
+      "refersTo": "alert",
+      "description": "Square status alert used for form and payment feedback.",
+      "html": "<div class=\"ds-alert\" role=\"alert\">Pembayaran berhasil dikirim</div>",
+      "css": ".ds-alert { background:#151515; color:#f5f5f5; border:1px solid #383838; border-left:4px solid #d91f26; border-radius:0; padding:12px 16px; }"
+    },
+    {
+      "name": "Table",
+      "kind": "custom",
+      "refersTo": "table",
+      "description": "Dark operational table with neutral uppercase headings.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Member</th><th>Status</th></tr></thead><tbody><tr><td>Contoh Member</td><td>Aktif</td></tr></tbody></table>",
+      "css": ".ds-table { width:100%; background:#151515; color:#f5f5f5; border-collapse:collapse; } .ds-table th { background:#111111; color:#a0a0a0; border-bottom:1px solid #454545; font-family:'Muli',sans-serif; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; } .ds-table th,.ds-table td { border:1px solid #383838; padding:12px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Monochrome Operations Desk",
+    "overview": "Pangeran Gym uses a restrained black, white, and graphite operating surface. The public identity may remain photographic, but the admin experience is an information-dense work area: thin rules, direct controls, tabular numerals, and strong hierarchy replace decorative cards and colored surfaces.\n\nRed is reserved for primary actions and priority or risk states. The screen should feel professional, immediate, and operational rather than athletic-mascot branding or a generic SaaS template.",
+    "keyCharacteristics": [
+      "Near-black shell with white and graphite content surfaces.",
+      "Red used only for action and urgency.",
+      "Compact Oswald headings with Muli body copy.",
+      "Square controls, thin structural borders, and flat tonal depth.",
+      "Desktop information density that reflows cleanly to mobile."
+    ],
+    "rules": [
+      {
+        "name": "The Red Is a Signal Rule",
+        "body": "Red identifies action or urgency, never decorative surface fill. Neutral black and white carry the hierarchy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rule Is the Surface",
+        "body": "Separation comes from 1px borders and tonal contrast before shadows. Do not introduce floating-card depth or decorative elevation on dashboard surfaces.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Keep red limited to actions, priorities, urgency, and focus.",
+      "Use Oswald for uppercase display, navigation, and control labels; use Muli for readable body copy.",
+      "Preserve square corners across application controls and cards.",
+      "Use charcoal and near-black tonal layers before shadows.",
+      "Keep public imagery full-bleed and operational screens in scanable Bootstrap grids."
+    ],
+    "donts": [
+      "Don't use orange or revive the previous orange-as-identity system for admin surfaces.",
+      "Don't add rounded pill components or decorative floating cards.",
+      "Don't use broad red backgrounds outside actions and explicit priority states.",
+      "Don't introduce another display font or a competing heading style.",
+      "Don't increase component depth with drop shadows where borders and background contrast already communicate structure."
+    ]
+  }
+}
