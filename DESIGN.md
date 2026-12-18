@@ -16,30 +16,30 @@ colors:
   white: "#ffffff"
 typography:
   display:
-    fontFamily: "Oswald, sans-serif"
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
     fontSize: "4.4rem"
     fontWeight: 500
     lineHeight: 1.1
     letterSpacing: "0.02em"
   headline:
-    fontFamily: "Oswald, sans-serif"
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.02em"
   title:
-    fontFamily: "Oswald, sans-serif"
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
     fontSize: "1.15rem"
     fontWeight: 500
     lineHeight: 1.25
     letterSpacing: "0.02em"
   body:
-    fontFamily: "Muli, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Oswald, sans-serif"
+    fontFamily: "Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
     fontSize: "0.95rem"
     fontWeight: 500
     lineHeight: 1.2
@@ -87,7 +87,7 @@ components:
 
 **Creative North Star: "Monochrome Operations Desk"**
 
-Pangeran Gym uses a restrained black, white, and graphite operating surface. The public identity may remain photographic, but the admin experience is an information-dense work area: thin rules, direct controls, tabular numerals, and strong hierarchy replace decorative cards and colored surfaces.
+Pangeran Gym uses a restrained black, white, graphite, and red operating surface. Public pages retain full-bleed photography, while the admin experience is an information-dense work area: thin rules, direct controls, tabular numerals, and strong hierarchy replace decorative cards and colored surfaces.
 
 Red is reserved for primary actions and priority or risk states. The screen should feel professional, immediate, and operational rather than athletic-mascot branding or a generic SaaS template.
 
@@ -95,7 +95,7 @@ Red is reserved for primary actions and priority or risk states. The screen shou
 
 - Near-black shell with white and graphite content surfaces.
 - Red used only for action and urgency.
-- Compact, uppercase Oswald headings with Muli body copy.
+- Compact, uppercase Barlow Condensed headings with Barlow body copy.
 - Square controls, thin structural borders, and flat tonal depth.
 - Desktop information density that reflows cleanly to mobile.
 
@@ -127,7 +127,7 @@ The palette is deliberately simple: dark neutral foundations, a vivid red signal
 
 ## Typography
 
-**Display / Headline / Label Fonts:** Oswald (Google Fonts), with sans-serif fallback, for athletic display headings and uppercase controls. **Body Font:** Muli, with system and Bootstrap fallbacks, for readable supporting text.
+**Display / Headline / Title Fonts:** Barlow Condensed, with Arial Narrow and sans-serif fallbacks, for athletic headings and compact numerical hierarchy. **Body / Label Fonts:** Barlow, with system and Bootstrap fallbacks, for readable interface copy and controls.
 
 ### Hierarchy
 
@@ -158,9 +158,9 @@ The primary geometric language is square and structural: buttons, cards, alerts,
 
 ## Components
 
-**Buttons:** Compact uppercase Muli labels with 0.04em tracking and square corners. Primary buttons use Pangeran Red and deepen on hover or active. Secondary buttons use a white-gray structural border and reverse to white with black text on hover.
+**Buttons:** Compact uppercase Barlow labels with 0.04em tracking and square corners. Primary buttons use Pangeran Red and deepen on hover or active. Secondary buttons use a white-gray structural border and reverse to white with black text on hover.
 
-**Metrics:** Metrics are linked work areas, not nested cards. They use Graphite Surface, one structural border per division, large tabular Oswald numerals, and compact Muli metadata. Priority metrics carry a 3px red top rule.
+**Metrics:** Metrics are linked work areas, not nested cards. They use Graphite Surface, one structural border per division, large tabular Barlow Condensed numerals, and compact Barlow metadata. Priority metrics carry a 3px red top rule.
 
 **Cards:** Cards remain structural and square. Headers use Deep Black and a thin bottom divider. Dashboard tables use Graphite Surface, neutral uppercase column headers, and 1px row borders.
 
@@ -168,21 +168,21 @@ The primary geometric language is square and structural: buttons, cards, alerts,
 
 **Navigation:** Sticky Deep Black navigation uses thin Structural Borders. Active and hover links use white text with a 2px red bottom rule; there is no underline animation or side accent bar.
 
-**Public Content Cards:** Public surfaces retain the existing photography-led components, but operational redirection does not carry orange or orange hover behavior into the admin shell.
+**Public Content Cards:** Public surfaces use full-bleed photography, square cards and buttons, red action moments, charcoal tonal layering, and thin structural borders.
 
 ## Do's and Don'ts
 
 ### Do:
 
 - **Do** keep red limited to actions, priorities, urgency, and focus.
-- **Do** use Oswald for compact display numbers and headings; use Muli for controls and body copy.
+- **Do** use Barlow Condensed for compact display numbers and headings; use Barlow for controls and body copy.
 - **Do** preserve square corners across application controls and data regions.
 - **Do** use black, white, graphite, and thin borders to establish hierarchy.
 - **Do** keep tables, filters, and action links immediately understandable at desktop and mobile widths.
 
 ### Don't:
 
-- **Don't** use orange or revive the previous orange-as-identity system for admin surfaces.
+- **Don't** use orange or revive the previous orange-as-identity system on public or admin surfaces.
 - **Don't** add rounded pill controls, decorative gradients, glow, or floating cards.
 - **Don't** use red for broad backgrounds or non-urgent decoration.
 - **Don't** introduce another display font or a competing heading style.
