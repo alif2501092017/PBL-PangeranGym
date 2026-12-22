@@ -20,7 +20,7 @@ $dashboardUrl = $u ? dashboard_url($u['role']) : '';
   <meta name="description" content="Pangeran Gym — informasi, promo, fasilitas, dan paket membership pusat kebugaran.">
   <title><?= e($page_title) ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="<?= e(base_url('assets/style.css')) ?>?v=20261221-rounded-buttons" rel="stylesheet">
+  <link href="<?= e(base_url('assets/style.css')) ?>?v=20261222-compact-navbar" rel="stylesheet">
 </head>
 
 <body class="d-flex flex-column min-vh-100 public-shell public-world">
