@@ -20,11 +20,11 @@ $dashboardUrl = $u ? dashboard_url($u['role']) : '';
   <meta name="description" content="Pangeran Gym — informasi, promo, fasilitas, dan paket membership pusat kebugaran.">
   <title><?= e($page_title) ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="<?= e(base_url('assets/style.css')) ?>?v=20261218-font2" rel="stylesheet">
+  <link href="<?= e(base_url('assets/style.css')) ?>?v=20261221-rounded-buttons" rel="stylesheet">
 </head>
 
-<body class="d-flex flex-column min-vh-100 public-shell">
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-pg sticky-top">
+<body class="d-flex flex-column min-vh-100 public-shell public-world">
+  <nav class="navbar navbar-expand-lg navbar-pg sticky-top">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="<?= e(base_url('index.php')) ?>">
         <img src="<?= e(base_url('assets/img/logopangeran.png')) ?>" alt="Logo Pangeran Gym" height="40">

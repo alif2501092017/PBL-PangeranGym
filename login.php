@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <!-- Tambahkan ini di dalam tag <head> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/style.css" rel="stylesheet">
+  <link href="assets/style.css?v=20261221-rounded-auth-panels" rel="stylesheet">
 </head>
 
 <body class="d-flex flex-column min-vh-100 auth-page">
@@ -89,10 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
               </div>
 
               <div class="mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <label for="password" class="form-label small fw-semibold mb-0">Kata Sandi</label>
-                  <a href="member/lupa_sandi.php" class="small text-accent text-decoration-none">Lupa sandi?</a>
-                </div>
+                <label for="password" class="form-label small fw-semibold">Kata Sandi</label>
                 <div class="input-group">
                   <input id="password" name="password" type="password" class="form-control"
                     placeholder="Masukkan kata sandi" required>
@@ -100,6 +97,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     onclick="var i=document.getElementById('password');var s=i.type==='password';i.type=s?'text':'password';this.innerHTML=s?'<i class=\'bi bi-eye-slash\'></i>':'<i class=\'bi bi-eye\'></i>';">
                     <i class="bi bi-eye"></i>
                   </button>
+                </div>
+                <div class="text-end mt-2">
+                  <a href="member/lupa_sandi.php" class="small text-accent secondary-link">Lupa sandi?</a>
                 </div>
               </div>
 

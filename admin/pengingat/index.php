@@ -47,7 +47,7 @@ $jt  = $koneksi->query("SELECT * FROM v_member_jatuh_tempo ORDER BY sisa_hari AS
           <div class="mb-3">
             <label class="form-label small">Template Pesan</label>
             <textarea name="template_pesan" class="form-control" rows="4" required><?= e($cfg['template_pesan'] ?? '') ?></textarea>
-            <div class="form-text text-secondary">Placeholder tersedia: <code>{nama}</code>, <code>{tanggal}</code></div>
+            <div class="form-text">Tag pesan: <code>{nama}</code> untuk nama member; <code>{tanggal}</code> untuk tanggal jatuh tempo.</div>
           </div>
           <button type="submit" class="btn btn-pg btn-sm w-100">Simpan Pengaturan</button>
         </form>

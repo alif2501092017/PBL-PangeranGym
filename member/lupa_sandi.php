@@ -11,84 +11,86 @@ $tokenParam = trim($_GET['token'] ?? $_POST['token'] ?? '');
 $emailParam = strtolower(trim($_GET['email'] ?? $_POST['email'] ?? ''));
 
 if ($tokenParam !== '' && $emailParam !== '') {
-    $step = 'reset';
+  $step = 'reset';
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_check();
-    $aksi = $_POST['aksi'] ?? 'request';
+  csrf_check();
+  $aksi = $_POST['aksi'] ?? 'request';
 
-    if ($aksi === 'request') {
-        $email = strtolower(trim($_POST['email'] ?? ''));
-        $st = $koneksi->prepare("SELECT id FROM users WHERE email = ? LIMIT 1");
-        $st->bind_param('s', $email);
-        $st->execute();
-        $u = $st->get_result()->fetch_assoc();
+  if ($aksi === 'request') {
+    $email = strtolower(trim($_POST['email'] ?? ''));
+    $st = $koneksi->prepare("SELECT id FROM users WHERE email = ? LIMIT 1");
+    $st->bind_param('s', $email);
+    $st->execute();
+    $u = $st->get_result()->fetch_assoc();
 
-        if ($u && TAMPILKAN_TAUTAN_RESET) {
-            $rawToken = bin2hex(random_bytes(16));
-            $hashToken = hash('sha256', $rawToken);
-            $ins = $koneksi->prepare(
-                "INSERT INTO password_reset_tokens (email, token, created_at)
+    if ($u && TAMPILKAN_TAUTAN_RESET) {
+      $rawToken = bin2hex(random_bytes(16));
+      $hashToken = hash('sha256', $rawToken);
+      $ins = $koneksi->prepare(
+        "INSERT INTO password_reset_tokens (email, token, created_at)
                  VALUES (?, ?, NOW())
                  ON DUPLICATE KEY UPDATE token = VALUES(token), created_at = NOW()"
-            );
-            $ins->bind_param('ss', $email, $hashToken);
-            $ins->execute();
+      );
+      $ins->bind_param('ss', $email, $hashToken);
+      $ins->execute();
 
-            $resetLink = 'lupa_sandi.php?email=' . urlencode($email) . '&token=' . urlencode($rawToken);
-            $pesan = 'Token pemulihan dibuat. Karena berjalan di server lokal, gunakan tautan berikut untuk mengatur sandi baru: ' . $resetLink;
-            $tipe = 'success';
-        } else {
-            $pesan = 'Untuk mengatur ulang kata sandi, silakan hubungi CS Pangeran Gym.';
-            $tipe = 'info';
-        }
-    } elseif ($aksi === 'reset') {
-        $email = strtolower(trim($_POST['email'] ?? ''));
-        $token = trim($_POST['token'] ?? '');
-        $passBaru = $_POST['password_baru'] ?? '';
-
-        if (strlen($passBaru) < 8) {
-            $pesan = 'Kata sandi baru minimal 8 karakter.';
-            $tipe = 'danger';
-            $step = 'reset';
-        } else {
-            $hashToken = hash('sha256', $token);
-            $st = $koneksi->prepare("SELECT * FROM password_reset_tokens WHERE email = ? AND token = ? AND created_at >= (NOW() - INTERVAL 1 HOUR) LIMIT 1");
-            $st->bind_param('ss', $email, $hashToken);
-            $st->execute();
-            $tok = $st->get_result()->fetch_assoc();
-
-            if ($tok) {
-                $newHash = password_hash($passBaru, PASSWORD_DEFAULT);
-                $up = $koneksi->prepare("UPDATE users SET password = ? WHERE email = ?");
-                $up->bind_param('ss', $newHash, $email);
-                $up->execute();
-
-                $del = $koneksi->prepare("DELETE FROM password_reset_tokens WHERE email = ?");
-                $del->bind_param('s', $email);
-                $del->execute();
-
-                flash('success', 'Kata sandi berhasil diperbarui. Silakan login dengan sandi baru.');
-                go('../login.php');
-            } else {
-                $pesan = 'Token reset tidak valid atau sudah kedaluwarsa.';
-                $tipe = 'danger';
-                $step = 'request';
-            }
-        }
+      $resetLink = 'lupa_sandi.php?email=' . urlencode($email) . '&token=' . urlencode($rawToken);
+      $pesan = 'Token pemulihan dibuat. Karena berjalan di server lokal, gunakan tautan berikut untuk mengatur sandi baru: ' . $resetLink;
+      $tipe = 'success';
+    } else {
+      $pesan = 'Untuk mengatur ulang kata sandi, silakan hubungi CS Pangeran Gym.';
+      $tipe = 'info';
     }
+  } elseif ($aksi === 'reset') {
+    $email = strtolower(trim($_POST['email'] ?? ''));
+    $token = trim($_POST['token'] ?? '');
+    $passBaru = $_POST['password_baru'] ?? '';
+
+    if (strlen($passBaru) < 8) {
+      $pesan = 'Kata sandi baru minimal 8 karakter.';
+      $tipe = 'danger';
+      $step = 'reset';
+    } else {
+      $hashToken = hash('sha256', $token);
+      $st = $koneksi->prepare("SELECT * FROM password_reset_tokens WHERE email = ? AND token = ? AND created_at >= (NOW() - INTERVAL 1 HOUR) LIMIT 1");
+      $st->bind_param('ss', $email, $hashToken);
+      $st->execute();
+      $tok = $st->get_result()->fetch_assoc();
+
+      if ($tok) {
+        $newHash = password_hash($passBaru, PASSWORD_DEFAULT);
+        $up = $koneksi->prepare("UPDATE users SET password = ? WHERE email = ?");
+        $up->bind_param('ss', $newHash, $email);
+        $up->execute();
+
+        $del = $koneksi->prepare("DELETE FROM password_reset_tokens WHERE email = ?");
+        $del->bind_param('s', $email);
+        $del->execute();
+
+        flash('success', 'Kata sandi berhasil diperbarui. Silakan login dengan sandi baru.');
+        go('../login.php');
+      } else {
+        $pesan = 'Token reset tidak valid atau sudah kedaluwarsa.';
+        $tipe = 'danger';
+        $step = 'request';
+      }
+    }
+  }
 }
 ?>
 <!DOCTYPE html>
 <html lang="id" data-bs-theme="dark">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lupa Kata Sandi — Pangeran Gym</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../assets/style.css" rel="stylesheet">
+  <link href="../assets/style.css?v=20261221-rounded-buttons" rel="stylesheet">
 </head>
+
 <body class="d-flex flex-column min-vh-100 auth-page">
   <div class="container my-auto py-5">
     <div class="row justify-content-center">
@@ -136,4 +138,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
     </div>
   </div>
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+  <?php require_once __DIR__ . '/../includes/footer.php'; ?>

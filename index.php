@@ -31,8 +31,8 @@ $linkDaftar = $u ? $dashboardUrl : base_url('member/daftar.php');
 $linkPaket = $u ? base_url('member/pembayaran.php') : base_url('member/daftar.php');
 ?>
 
-<section id="beranda" class="hero-pg">
-  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
+<section id="beranda" class="hero-pg public-hero">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
     <div class="carousel-indicators">
       <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
         aria-label="Slide 1"></button>
@@ -42,19 +42,20 @@ $linkPaket = $u ? base_url('member/pembayaran.php') : base_url('member/daftar.ph
       <div class="carousel-item active"
         style="background-image:url('<?= e(base_url('assets/img/hero/hero-1.jpg')) ?>')">
         <div class="container hero-caption">
-          <div class="kicker">Pusat Kebugaran</div>
-          <h1>Selamat datang di <strong>Pangeran Gym</strong></h1>
-          <p>Peralatan lengkap, suasana nyaman, dan program membership fleksibel untuk mendukung target latihanmu.</p>
+          <div class="kicker"><span>01</span> Pusat Kebugaran</div>
+          <h1>Latihan serius.<br><strong class="fillmore-yellow">Hidup lebih kuat.</strong></h1>
+          <p>Peralatan lengkap, pelatih berpengalaman, dan membership yang mengikuti ritme hidupmu.</p>
           <div class="d-flex gap-2 flex-wrap">
-            <a href="#fasilitas" class="btn btn-pg px-4 py-2">Lihat Fasilitas</a>
-            <a href="#paket" class="btn btn-outline-light px-4 py-2">Paket Membership</a>
+            <a href="#paket" class="btn btn-pg px-4 py-2">Pilih Membership</a>
+            <a href="#fasilitas" class="btn btn-outline-light px-4 py-2">Lihat Fasilitas</a>
           </div>
         </div>
       </div>
       <div class="carousel-item" style="background-image:url('<?= e(base_url('assets/img/hero/hero-2.jpg')) ?>')">
         <div class="container hero-caption">
           <div class="kicker">Portal Member</div>
-          <h1>Latihan <strong>semangat</strong>, pendaftaran <strong>praktis</strong></h1>
+          <h1>Latihan <strong class="fillmore-yellow">semangat</strong>, pendaftaran <strong
+              class="fillmore-yellow">praktis</strong></h1>
           <p>Daftar online, bayar iuran, pantau masa aktif, dan terima pengingat jatuh tempo langsung dari akun member.
           </p>
           <div class="d-flex gap-2 flex-wrap">
@@ -71,7 +72,15 @@ $linkPaket = $u ? base_url('member/pembayaran.php') : base_url('member/daftar.ph
   </div>
 </section>
 
-<section class="spad pb-0">
+<div class="public-proof-strip fillmore-proof" aria-label="Ringkasan Pangeran Gym">
+  <div class="container">
+    <div class="proof-item"><strong>Lengkap</strong><span>Peralatan latihan</span></div>
+    <div class="proof-item"><strong>Aktif</strong><span>Membership terpantau</span></div>
+    <div class="proof-item"><strong>Nyaman</strong><span>Ruangan &amp; loker</span></div>
+  </div>
+</div>
+
+<section class="spad pb-0 public-intro">
   <div class="container">
     <div class="section-title">
       <span>Kenapa Pangeran Gym?</span>

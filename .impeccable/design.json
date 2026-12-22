@@ -6,8 +6,8 @@
     "colorMeta": {
       "accent": {
         "role": "primary",
-        "displayName": "Pangeran Red",
-        "canonical": "#d91f26",
+        "displayName": "Handbill Coral",
+        "canonical": "#e8452c",
         "tonalRamp": [
           "#651015",
           "#86151b",
@@ -21,8 +21,8 @@
       },
       "accent-hover": {
         "role": "primary-hover",
-        "displayName": "Pangeran Red Deep",
-        "canonical": "#b7181e",
+        "displayName": "Pressed Coral",
+        "canonical": "#b93222",
         "tonalRamp": [
           "#5d0b10",
           "#7c1015",
@@ -36,8 +36,8 @@
       },
       "background": {
         "role": "neutral",
-        "displayName": "Shell Black",
-        "canonical": "#101010",
+        "displayName": "Unbleached Paper",
+        "canonical": "#f3ead8",
         "tonalRamp": [
           "#050505",
           "#090909",
@@ -51,8 +51,8 @@
       },
       "background-deep": {
         "role": "neutral-deep",
-        "displayName": "Deep Black",
-        "canonical": "#090909",
+        "displayName": "Ink Blue",
+        "canonical": "#1b2a52",
         "tonalRamp": [
           "#020202",
           "#050505",
@@ -66,8 +66,8 @@
       },
       "surface": {
         "role": "surface",
-        "displayName": "Graphite Surface",
-        "canonical": "#151515",
+        "displayName": "Proof Paper",
+        "canonical": "#fffaf0",
         "tonalRamp": [
           "#080808",
           "#0d0d0d",
@@ -81,8 +81,8 @@
       },
       "border": {
         "role": "border",
-        "displayName": "Structural Border",
-        "canonical": "#383838",
+        "displayName": "Handbill Border",
+        "canonical": "#d4c8a8",
         "tonalRamp": [
           "#121212",
           "#1b1b1b",
@@ -96,8 +96,8 @@
       },
       "muted": {
         "role": "secondary-text",
-        "displayName": "Secondary Text",
-        "canonical": "#a0a0a0",
+        "displayName": "Secondary Ink",
+        "canonical": "#64645c",
         "tonalRamp": [
           "#242424",
           "#3d3d3d",
@@ -111,8 +111,8 @@
       },
       "text": {
         "role": "text",
-        "displayName": "Primary Text",
-        "canonical": "#f5f5f5",
+        "displayName": "Ink Blue",
+        "canonical": "#1b2a52",
         "tonalRamp": [
           "#292929",
           "#454545",
@@ -256,19 +256,19 @@
     }
   ],
   "narrative": {
-    "northStar": "Monochrome Operations Desk",
-    "overview": "Pangeran Gym uses a restrained black, white, and graphite operating surface. The public identity may remain photographic, but the admin experience is an information-dense work area: thin rules, direct controls, tabular numerals, and strong hierarchy replace decorative cards and colored surfaces.\n\nRed is reserved for primary actions and priority or risk states. The screen should feel professional, immediate, and operational rather than athletic-mascot branding or a generic SaaS template.",
+    "northStar": "Fillmore Handbill",
+    "overview": "Pangeran Gym uses an unbleached paper ground, ink-blue structure, hot coral action, sunflower proof accents, and real gym photography. Public pages feel like a modern concert handbill: compressed type, ruled bands, deliberate marks, and direct membership actions. Authenticated pages preserve the print language in compact, scan-first work tools.\n\nCoral is reserved for action and urgency; sunflower carries proof and active proof; ink blue carries structure and confidence.",
     "keyCharacteristics": [
-      "Near-black shell with white and graphite content surfaces.",
-      "Red used only for action and urgency.",
+      "Unbleached paper with ink-blue structure and proof-paper surfaces.",
+      "Coral for action and urgency; sunflower for proof and active proof.",
       "Compact Barlow Condensed headings with Barlow body copy.",
-      "Square controls, thin structural borders, and flat tonal depth.",
+      "Square controls, handbill rules, printed proof marks, and flat tonal depth.",
       "Desktop information density that reflows cleanly to mobile."
     ],
     "rules": [
       {
-        "name": "The Red Is a Signal Rule",
-        "body": "Red identifies action or urgency, never decorative surface fill. Neutral black and white carry the hierarchy.",
+        "name": "The Handbill Is a Signal Rule",
+        "body": "Coral and sunflower identify action and proof, never decorative surface fill. Paper and ink blue carry the hierarchy.",
         "section": "colors"
       },
       {
@@ -278,16 +278,16 @@
       }
     ],
     "dos": [
-      "Keep red limited to actions, priorities, urgency, and focus.",
+      "Keep coral limited to actions, urgency, and priority proof.",
       "Use Barlow Condensed for uppercase display and Barlow for navigation, control labels, and readable body copy.",
       "Preserve square corners across application controls and cards.",
-      "Use charcoal and near-black tonal layers before shadows.",
+      "Use paper, ink blue, proof-yellow, and coral tonal roles before shadows.",
       "Keep public imagery full-bleed and operational screens in scanable Bootstrap grids."
     ],
     "donts": [
       "Don't use orange or revive the previous orange-as-identity system for admin surfaces.",
       "Don't add rounded pill components or decorative floating cards.",
-      "Don't use broad red backgrounds outside actions and explicit priority states.",
+      "Don't use broad coral or yellow backgrounds outside action, proof, or explicit priority states.",
       "Don't introduce another display font or a competing heading style.",
       "Don't increase component depth with drop shadows where borders and background contrast already communicate structure."
     ]

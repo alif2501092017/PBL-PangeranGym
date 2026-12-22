@@ -53,13 +53,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="id" data-bs-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Setup Akun Admin — Pangeran Gym</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/style.css" rel="stylesheet">
+  <link href="assets/style.css?v=20261221-rounded-buttons" rel="stylesheet">
 </head>
+
 <body class="d-flex align-items-center min-vh-100 auth-page">
   <div class="container py-4">
     <div class="row justify-content-center">
@@ -69,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h1 class="h5 fw-bold mb-1">Buat / Reset Akun Admin &amp; Kasir</h1>
             <p class="text-secondary small mb-3">Gunakan halaman ini saat instalasi awal database.</p>
             <?php if ($pesan): ?>
-                <div class="alert alert-<?= $tipe ?> small"><?= e($pesan) ?></div>
+              <div class="alert alert-<?= $tipe ?> small"><?= e($pesan) ?></div>
             <?php endif; ?>
             <form method="post">
               <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
@@ -107,4 +109,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
   </div>
 </body>
+
 </html>
