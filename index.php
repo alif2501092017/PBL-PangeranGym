@@ -3,7 +3,7 @@
 $page_title = 'Beranda — Pangeran Gym';
 require_once __DIR__ . '/fungsi.php';
 if ($u = user_login()) {
-  go(base_url($u['role'] === 'member' ? 'member/dashboard.php' : 'admin/dashboard.php'));
+  go(dashboard_url($u['role']));
 }
 require_once __DIR__ . '/includes/header_publik.php';
 function ambil_semua(mysqli $db, string $sql): array

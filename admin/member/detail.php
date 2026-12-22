@@ -8,6 +8,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $newStatus = $_POST['status'] ?? '';
     $aktifSampai = !empty($_POST['aktif_sampai']) ? $_POST['aktif_sampai'] : null;
+    if ($aktifSampai !== null) {
+        $tgl = DateTime::createFromFormat('Y-m-d', (string) $aktifSampai);
+        if (!$tgl || $tgl->format('Y-m-d') !== $aktifSampai) {
+            flash('error', 'Tanggal aktif sampai tidak valid.');
+            go('detail.php?id=' . $id);
+        }
+    }
 
     if (in_array($newStatus, ['menunggu', 'aktif', 'jatuh_tempo', 'nonaktif'], true)) {
         $up = $koneksi->prepare("UPDATE members SET status = ?, aktif_sampai = ? WHERE id = ?");

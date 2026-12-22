@@ -1,0 +1,8 @@
+<?php
+// Salin menjadi config.local.php (file itu tidak ikut git dan tidak bisa dibuka dari web).
+return [
+    'host'     => 'localhost',
+    'username' => 'pangeran_app',
+    'password' => 'GANTI_DENGAN_SANDI_KUAT',
+    'database' => 'pangeran_gym',
+];

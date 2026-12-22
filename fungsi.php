@@ -149,7 +149,7 @@ function upload_file($fileOrKey, string $subFolder = ''): ?string
 
     $targetDir = __DIR__ . '/uploads/' . trim($subFolder, '/');
     if (!is_dir($targetDir)) {
-        mkdir($targetDir, 0777, true);
+        mkdir($targetDir, 0755, true);
     }
 
     $newName = uniqid('pg_', true) . '.' . $ext;

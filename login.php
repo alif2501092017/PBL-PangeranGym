@@ -20,10 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       "SELECT u.id, u.nama, u.password, u.role, m.status
              FROM users u
              LEFT JOIN members m ON m.user_id = u.id
-             WHERE u.email = ? OR m.no_member = ?
+             WHERE " . (str_contains($id, '@') ? 'u.email = ?' : 'm.no_member = ?') . "
              LIMIT 1"
     );
-    $st->bind_param('ss', $id, $id);
+    $st->bind_param('s', $id);
     $st->execute();
     $u = $st->get_result()->fetch_assoc();
 
@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
               <div class="mb-3">
                 <label for="identitas" class="form-label small fw-semibold">Email </label>
-                <input id="identitas" name="identitas" type="text" class="form-control" placeholder="Contoh@gmail.com"
+                <input id="identitas" name="identitas" type="text" class="form-control" placeholder="Masukan Email Anda"
                   required autofocus value="<?= e($_POST['identitas'] ?? '') ?>">
               </div>
 

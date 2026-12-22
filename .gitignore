@@ -1,0 +1,6 @@
+# Data sensitif & berkas lokal jangan masuk repositori
+config.local.php
+uploads/bukti/*
+!uploads/bukti/.htaccess
+.claude/
+.impeccable/

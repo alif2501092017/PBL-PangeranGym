@@ -13,6 +13,14 @@ $cfg = $koneksi->query("SELECT * FROM pengaturan_pengingat WHERE id = 1")->fetch
 $jt  = $koneksi->query("SELECT * FROM v_member_jatuh_tempo");
 $terkirim = 0;
 
+// Dipersiapkan sekali, dipakai ulang untuk semua member.
+$ins = $koneksi->prepare(
+    "INSERT IGNORE INTO notifikasi (member_id, tipe, kanal, jatuh_tempo, judul, isi, status_kirim, dikirim_pada)
+     VALUES (?, ?, 'aplikasi', ?, ?, ?, 'terkirim', NOW())"
+);
+$bMember = 0; $bTipe = ''; $bJatuh = ''; $bJudul = ''; $bIsi = '';
+$ins->bind_param('issss', $bMember, $bTipe, $bJatuh, $bJudul, $bIsi);
+
 if ($cfg && $jt) {
     while ($m = $jt->fetch_assoc()) {
         $sisa = (int) $m['sisa_hari'];
@@ -28,11 +36,11 @@ if ($cfg && $jt) {
                 $cfg['template_pesan']
             );
             $judul = 'Pengingat Masa Aktif Membership (' . strtoupper(str_replace('pengingat_', 'H-', $tipe)) . ')';
-            $ins = $koneksi->prepare(
-                "INSERT IGNORE INTO notifikasi (member_id, tipe, kanal, jatuh_tempo, judul, isi, status_kirim, dikirim_pada)
-                 VALUES (?, ?, 'aplikasi', ?, ?, ?, 'terkirim', NOW())"
-            );
-            $ins->bind_param('issss', $m['member_id'], $tipe, $m['aktif_sampai'], $judul, $pesan);
+            $bMember = (int) $m['member_id'];
+            $bTipe   = $tipe;
+            $bJatuh  = $m['aktif_sampai'];
+            $bJudul  = $judul;
+            $bIsi    = $pesan;
             $ins->execute();
             if ($ins->affected_rows > 0) {
                 $terkirim++;
