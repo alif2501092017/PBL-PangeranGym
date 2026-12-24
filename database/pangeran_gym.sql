@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 09, 2026 at 07:16 AM
+-- Generation Time: Dec 23, 2026 at 02:46 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -43,7 +43,7 @@ CREATE TABLE `fasilitas` (
 INSERT INTO `fasilitas` (`id`, `nama`, `keterangan`, `gambar`, `created_at`, `updated_at`) VALUES
 (1, 'Area Fitness', 'Peralatan beban dan mesin lengkap.', NULL, '2026-11-09 06:48:41', '2026-11-09 06:48:41'),
 (2, 'Ruang Ganti', 'Ruang ganti bersih dengan kamar mandi.', NULL, '2026-11-09 06:48:41', '2026-11-09 06:48:41'),
-(3, 'Loker', 'Loker pribadi untuk menyimpan barang.', NULL, '2026-11-09 06:48:41', '2026-11-09 06:48:41');
+(3, 'Loker gym', 'Loker pribadi untuk menyimpan barang.', NULL, '2026-11-09 06:48:41', '2026-12-14 05:30:17');
 
 -- --------------------------------------------------------
 
@@ -68,7 +68,26 @@ CREATE TABLE `informasi` (
 
 INSERT INTO `informasi` (`id`, `judul`, `isi`, `tanggal`, `gambar`, `dibuat_oleh`, `created_at`, `updated_at`) VALUES
 (1, 'Promo Member Baru', 'Daftar bulan ini dan dapatkan potongan biaya pendaftaran.', '2026-11-09', NULL, NULL, '2026-11-09 06:48:41', '2026-11-09 06:48:41'),
-(2, 'Jadwal Kelas Zumba', 'Kelas Zumba setiap Sabtu pukul 08.00 di area latihan.', '2026-11-09', NULL, NULL, '2026-11-09 06:48:41', '2026-11-09 06:48:41');
+(2, 'Jadwal Kelas Zumba 1', 'Kelas Zumba setiap Sabtu pukul 08.00 di area latihan.', '2026-11-09', NULL, NULL, '2026-11-09 06:48:41', '2026-12-14 05:30:08');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `login_percobaan`
+--
+
+CREATE TABLE `login_percobaan` (
+  `kunci` char(64) NOT NULL,
+  `jumlah` int UNSIGNED NOT NULL DEFAULT '0',
+  `terakhir` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `login_percobaan`
+--
+
+INSERT INTO `login_percobaan` (`kunci`, `jumlah`, `terakhir`) VALUES
+('e980c39af4890573b98dbe7011ee8763d930b01ab9b6b080b3f1613c11c52d3c', 1, '2026-12-18 17:03:46');
 
 -- --------------------------------------------------------
 
@@ -87,6 +106,15 @@ CREATE TABLE `members` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `members`
+--
+
+INSERT INTO `members` (`id`, `user_id`, `paket_id`, `no_member`, `status`, `tanggal_daftar`, `aktif_sampai`, `created_at`, `updated_at`) VALUES
+(2, 4, 1, 'PG261200004', 'nonaktif', '2026-12-08', '2027-01-13', '2026-12-08 07:32:47', '2026-12-21 07:56:29'),
+(3, 5, 1, 'PG261200005', 'aktif', '2026-12-13', '2027-01-13', '2026-12-13 12:30:51', '2026-12-13 12:33:46'),
+(4, 8, 2, 'PG261200008', 'menunggu', '2026-12-15', '2027-03-15', '2026-12-15 05:17:33', '2026-12-21 07:41:45');
 
 -- --------------------------------------------------------
 
@@ -134,6 +162,14 @@ CREATE TABLE `notifikasi` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `notifikasi`
+--
+
+INSERT INTO `notifikasi` (`id`, `member_id`, `pembayaran_id`, `tipe`, `kanal`, `jatuh_tempo`, `judul`, `isi`, `status_kirim`, `dikirim_pada`, `dibaca_pada`, `created_at`) VALUES
+(1, 3, 3, 'pembayaran_terverifikasi', 'aplikasi', NULL, 'Pembayaran Disetujui (STR-20261213-00003)', 'Pembayaran Anda sebesar Rp 200.000 telah diverifikasi. Keanggotaan aktif sampai 2027-01-13.', 'terkirim', '2026-12-13 19:33:46', '2026-12-15 10:53:19', '2026-12-13 12:33:46'),
+(2, 4, 4, 'pembayaran_terverifikasi', 'aplikasi', NULL, 'Pembayaran Disetujui (STR-20261215-00004)', 'Pembayaran Anda sebesar Rp 450.000 telah diverifikasi. Keanggotaan aktif sampai 2027-03-15.', 'terkirim', '2026-12-15 12:26:01', NULL, '2026-12-15 05:26:01');
+
 -- --------------------------------------------------------
 
 --
@@ -169,6 +205,13 @@ CREATE TABLE `password_reset_tokens` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `password_reset_tokens`
+--
+
+INSERT INTO `password_reset_tokens` (`email`, `token`, `created_at`) VALUES
+('lip@gmail.com', '913e47169352938fe26eec81aee152b911889d6189565223f5116a783c90e21a', '2026-12-13 12:40:28');
+
 -- --------------------------------------------------------
 
 --
@@ -197,6 +240,15 @@ CREATE TABLE `pembayaran` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `pembayaran`
+--
+
+INSERT INTO `pembayaran` (`id`, `member_id`, `paket_id`, `metode_id`, `jenis`, `periode_mulai`, `periode_akhir`, `biaya_pendaftaran`, `jumlah`, `total`, `bukti_transfer`, `status`, `alasan_tolak`, `jatuh_tempo`, `dibuat_oleh`, `diverifikasi_oleh`, `diverifikasi_pada`, `no_struk`, `created_at`, `updated_at`) VALUES
+(2, 2, 1, 3, 'pertama', '2026-12-13', '2027-01-13', '50000.00', '150000.00', '200000.00', NULL, 'disetujui', NULL, '2027-01-13', 1, 1, '2026-12-13 19:29:33', 'STR-20261213122933-2', '2026-12-13 12:29:33', '2026-12-13 12:29:33'),
+(3, 3, 1, 1, 'pertama', '2026-12-13', '2027-01-13', '50000.00', '150000.00', '200000.00', 'pg_6b1e903a22c693.53672209.jpeg', 'disetujui', NULL, '2027-01-13', 5, 1, '2026-12-13 19:33:46', 'STR-20261213-00003', '2026-12-13 12:31:54', '2026-12-13 12:33:46'),
+(4, 4, 2, 2, 'pertama', '2026-12-15', '2027-03-15', '50000.00', '400000.00', '450000.00', 'pg_6b20cd9570ad44.48670049.jpeg', 'disetujui', NULL, '2027-03-15', 8, 1, '2026-12-15 12:26:01', 'STR-20261215-00004', '2026-12-15 05:18:13', '2026-12-15 05:26:01');
 
 -- --------------------------------------------------------
 
@@ -276,7 +328,8 @@ CREATE TABLE `users` (
   `email` varchar(120) NOT NULL,
   `no_hp` varchar(20) DEFAULT NULL,
   `password` varchar(255) NOT NULL,
-  `role` enum('admin','kasir','member') NOT NULL DEFAULT 'member',
+  `role` enum('owner','admin','kasir','member') NOT NULL DEFAULT 'member',
+  `status_akun` enum('aktif','nonaktif') NOT NULL DEFAULT 'aktif',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -285,8 +338,25 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `nama`, `email`, `no_hp`, `password`, `role`, `created_at`, `updated_at`) VALUES
-(1, 'Admin', 'admin@gmail.com', '081234567890', '$2y$10$DcMs8IZ3yQ5em7JdY4kCB.WvLWh4tNi2lPb9NojQRV.xu/L9UPMTq', 'admin', '2026-11-09 07:15:12', '2026-11-09 07:15:12');
+INSERT INTO `users` (`id`, `nama`, `email`, `no_hp`, `password`, `role`, `status_akun`, `created_at`, `updated_at`) VALUES
+(1, 'admin', 'admin@gmail.com', '081234567890', '$2y$10$f5qeGQL4I3Z6aSCzX0fJB.XyrqwxKrW3hq6f/DprAkUsnO2GwDuqW', 'admin', 'aktif', '2026-11-09 07:15:12', '2026-12-22 10:45:19'),
+(2, 'member', 'member@gmail.com', '082283874489', '$2a$12$7hglUg38E4f4TcOWXcmzLeYCxzFaosWzvVd3Zk4NDVKFKObNW/nRe', 'member', 'aktif', '2026-11-17 07:14:52', '2026-11-17 08:13:59'),
+(4, 'Qyy', '87878787@gmail.com', '088787878787', '$2y$10$n94ZQAN.GiGsBvYPvwL3B.nZeg3ujKnwmcYH4nJN4l2nyicgfDJJu', 'member', 'aktif', '2026-12-08 07:32:47', '2026-12-08 07:32:47'),
+(5, 'alipp', 'lip@gmail.com', '08234758193248', '$2y$10$62tC3oOu.FRF8T1qkN0dueIjOzyiYUtJeUWZiZztYatx6ZhW7w/5K', 'member', 'aktif', '2026-12-13 12:30:51', '2026-12-13 12:30:51'),
+(7, 'Owner', 'owner@gmail.com', '081200000000', '$2a$12$NqG2CDcvcPxEin/frCcsiOzihx/oDUdIg3Of8UD1BPMt76/XEIAfu', 'owner', 'aktif', '2026-12-15 04:46:05', '2026-12-15 04:46:33'),
+(8, 'Isma', 'isma@gmail.com', '0823456843294', '$2y$10$l8123BTX1P6pNcCBsgfDFuFafa5bVTnUFkZUhTYq7z62qf/WzJue6', 'member', 'aktif', '2026-12-15 05:17:33', '2026-12-15 05:17:33');
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `v_laporan_pendapatan`
+-- (See below for the actual view)
+--
+CREATE TABLE `v_laporan_pendapatan` (
+`bulan` varchar(7)
+,`jumlah_transaksi` bigint
+,`pendapatan` decimal(34,2)
+);
 
 -- --------------------------------------------------------
 
@@ -295,13 +365,22 @@ INSERT INTO `users` (`id`, `nama`, `email`, `no_hp`, `password`, `role`, `create
 -- (See below for the actual view)
 --
 CREATE TABLE `v_member_jatuh_tempo` (
-`aktif_sampai` date
-,`email` varchar(120)
-,`member_id` bigint unsigned
+`member_id` bigint unsigned
 ,`nama` varchar(100)
 ,`no_hp` varchar(20)
+,`email` varchar(120)
+,`aktif_sampai` date
 ,`sisa_hari` int
 );
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_laporan_pendapatan`
+--
+DROP TABLE IF EXISTS `v_laporan_pendapatan`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_laporan_pendapatan`  AS SELECT date_format(`pembayaran`.`diverifikasi_pada`,'%Y-%m') AS `bulan`, count(0) AS `jumlah_transaksi`, sum(`pembayaran`.`total`) AS `pendapatan` FROM `pembayaran` WHERE (`pembayaran`.`status` = 'disetujui') GROUP BY date_format(`pembayaran`.`diverifikasi_pada`,'%Y-%m')  ;
 
 -- --------------------------------------------------------
 
@@ -310,7 +389,7 @@ CREATE TABLE `v_member_jatuh_tempo` (
 --
 DROP TABLE IF EXISTS `v_member_jatuh_tempo`;
 
-CREATE ALGORITHM=UNDEFINED SQL SECURITY INVOKER VIEW `v_member_jatuh_tempo`  AS SELECT `m`.`id` AS `member_id`, `u`.`nama` AS `nama`, `u`.`no_hp` AS `no_hp`, `u`.`email` AS `email`, `m`.`aktif_sampai` AS `aktif_sampai`, (to_days(`m`.`aktif_sampai`) - to_days(curdate())) AS `sisa_hari` FROM (`members` `m` join `users` `u` on((`u`.`id` = `m`.`user_id`))) WHERE ((`m`.`status` in ('aktif','jatuh_tempo')) AND (`m`.`aktif_sampai` between curdate() and (curdate() + interval 7 day)))  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_member_jatuh_tempo`  AS SELECT `m`.`id` AS `member_id`, `u`.`nama` AS `nama`, `u`.`no_hp` AS `no_hp`, `u`.`email` AS `email`, `m`.`aktif_sampai` AS `aktif_sampai`, (to_days(`m`.`aktif_sampai`) - to_days(curdate())) AS `sisa_hari` FROM (`members` `m` join `users` `u` on((`u`.`id` = `m`.`user_id`))) WHERE ((`m`.`status` in ('aktif','jatuh_tempo')) AND (`m`.`aktif_sampai` between curdate() and (curdate() + interval 7 day)))  ;
 
 --
 -- Indexes for dumped tables
@@ -329,6 +408,12 @@ ALTER TABLE `informasi`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_info_user` (`dibuat_oleh`),
   ADD KEY `idx_info_tanggal` (`tanggal`);
+
+--
+-- Indexes for table `login_percobaan`
+--
+ALTER TABLE `login_percobaan`
+  ADD PRIMARY KEY (`kunci`);
 
 --
 -- Indexes for table `members`
@@ -415,19 +500,19 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `fasilitas`
 --
 ALTER TABLE `fasilitas`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `informasi`
 --
 ALTER TABLE `informasi`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `members`
 --
 ALTER TABLE `members`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `metode_pembayaran`
@@ -439,7 +524,7 @@ ALTER TABLE `metode_pembayaran`
 -- AUTO_INCREMENT for table `notifikasi`
 --
 ALTER TABLE `notifikasi`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `paket`
@@ -451,7 +536,7 @@ ALTER TABLE `paket`
 -- AUTO_INCREMENT for table `pembayaran`
 --
 ALTER TABLE `pembayaran`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `personal_trainer`
@@ -463,7 +548,7 @@ ALTER TABLE `personal_trainer`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- Constraints for dumped tables
