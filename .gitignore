@@ -4,3 +4,6 @@ uploads/bukti/*
 !uploads/bukti/.htaccess
 .claude/
 .impeccable/
+.claude
+.impeccable
+.gitignore

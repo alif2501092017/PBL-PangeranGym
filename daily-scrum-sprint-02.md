@@ -1,4 +1,4 @@
-# Daily Scrum — Sprint 01
+# Daily Scrum — Sprint 02
 
 - **Kelompok** · Fource
 - **Periode sprint** · 1 Desember 2026 - 14 Deseember 2026
