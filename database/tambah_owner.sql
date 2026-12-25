@@ -2,8 +2,8 @@
 -- setelah pangeran_gym.sql diimpor.
 
 -- 1) Tambah role owner
-ALTER TABLE `users`
-  MODIFY `role` ENUM('owner','admin','kasir','member') NOT NULL DEFAULT 'member';
+ALTER TABLE `users` 
+MODIFY `role` ENUM('owner','admin','kasir','member') NOT NULL DEFAULT 'member';
 
 -- 2) Buat akun owner pertama.
 --    Ganti nilai password dengan hash bcrypt. Cara membuatnya (XAMPP, Windows):
