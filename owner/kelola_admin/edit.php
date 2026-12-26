@@ -5,7 +5,7 @@ wajib_peran(['owner'], base_url('login.php'));
 
 $id = (int) ($_GET['id'] ?? 0);
 
-// Hanya akun admin/kasir yang boleh diubah lewat halaman ini
+// Hanya akun admin/kasir yang boleh diubah lewat halaman ini.
 $st = $koneksi->prepare("SELECT id, nama, email, no_hp, role FROM users WHERE id = ? AND role IN ('admin','kasir') LIMIT 1");
 $st->bind_param('i', $id);
 $st->execute();

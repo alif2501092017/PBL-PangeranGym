@@ -9,11 +9,11 @@ $stMem->execute();
 $member = $stMem->get_result()->fetch_assoc();
 
 if (!$member) {
-    flash('error', 'Data keanggotaan tidak ditemukan.');
-    go('dashboard.php');
+  flash('error', 'Data keanggotaan tidak ditemukan.');
+  go('dashboard.php');
 }
 
-// Cek apakah sudah pernah melakukan pembayaran yang disetujui
+// Cek apakah sudah pernah melakukan pembayaran yang disetujui.
 $cekPertama = $koneksi->prepare("SELECT COUNT(*) c FROM pembayaran WHERE member_id = ? AND status = 'disetujui'");
 $cekPertama->bind_param('i', $member['id']);
 $cekPertama->execute();
@@ -26,87 +26,87 @@ $metodes = $koneksi->query("SELECT * FROM metode_pembayaran WHERE aktif = 1 AND 
 
 $err = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_check();
+  csrf_check();
 
-    try {
-        $paketId  = (int) ($_POST['paket_id'] ?? 0);
-        $metodeId = (int) ($_POST['metode_id'] ?? 0);
+  try {
+    $paketId = (int) ($_POST['paket_id'] ?? 0);
+    $metodeId = (int) ($_POST['metode_id'] ?? 0);
 
-        $stP = $koneksi->prepare("SELECT * FROM paket WHERE id = ? AND aktif = 1 LIMIT 1");
-        $stP->bind_param('i', $paketId);
-        $stP->execute();
-        $pkt = $stP->get_result()->fetch_assoc();
+    $stP = $koneksi->prepare("SELECT * FROM paket WHERE id = ? AND aktif = 1 LIMIT 1");
+    $stP->bind_param('i', $paketId);
+    $stP->execute();
+    $pkt = $stP->get_result()->fetch_assoc();
 
-        if (!$pkt) {
-            throw new RuntimeException('Silakan pilih paket membership yang valid.');
-        }
+    if (!$pkt) {
+      throw new RuntimeException('Silakan pilih paket membership yang valid.');
+    }
 
-        $stM = $koneksi->prepare("SELECT id FROM metode_pembayaran WHERE id = ? AND aktif = 1 AND tipe != 'tunai'");
-        $stM->bind_param('i', $metodeId);
-        $stM->execute();
-        if (!$stM->get_result()->fetch_assoc()) {
-            throw new RuntimeException('Metode pembayaran tidak valid.');
-        }
+    $stM = $koneksi->prepare("SELECT id FROM metode_pembayaran WHERE id = ? AND aktif = 1 AND tipe != 'tunai'");
+    $stM->bind_param('i', $metodeId);
+    $stM->execute();
+    if (!$stM->get_result()->fetch_assoc()) {
+      throw new RuntimeException('Metode pembayaran tidak valid.');
+    }
 
-        // Kunci baris member supaya klik ganda tidak membuat dua tagihan.
-        $koneksi->begin_transaction();
-        $kunci = $koneksi->prepare("SELECT id FROM members WHERE id = ? FOR UPDATE");
-        $kunci->bind_param('i', $member['id']);
-        $kunci->execute();
-        $kunci->get_result();
-        $cekP = $koneksi->prepare("SELECT id FROM pembayaran WHERE member_id = ? AND status = 'menunggu' LIMIT 1");
-        $cekP->bind_param('i', $member['id']);
-        $cekP->execute();
-        if ($cekP->get_result()->fetch_assoc()) {
-            throw new RuntimeException('Masih ada pembayaran yang menunggu verifikasi.');
-        }
+    // Kunci baris member supaya klik ganda tidak membuat dua tagihan.
+    $koneksi->begin_transaction();
+    $kunci = $koneksi->prepare("SELECT id FROM members WHERE id = ? FOR UPDATE");
+    $kunci->bind_param('i', $member['id']);
+    $kunci->execute();
+    $kunci->get_result();
+    $cekP = $koneksi->prepare("SELECT id FROM pembayaran WHERE member_id = ? AND status = 'menunggu' LIMIT 1");
+    $cekP->bind_param('i', $member['id']);
+    $cekP->execute();
+    if ($cekP->get_result()->fetch_assoc()) {
+      throw new RuntimeException('Masih ada pembayaran yang menunggu verifikasi.');
+    }
 
-        $bukti = upload_file('bukti', 'bukti');
-        if (!$bukti) {
-            throw new RuntimeException('Bukti pembayaran wajib diunggah (JPG/PNG/WEBP, maks. 3 MB).');
-        }
+    $bukti = upload_file('bukti', 'bukti');
+    if (!$bukti) {
+      throw new RuntimeException('Bukti pembayaran wajib diunggah (JPG/PNG/WEBP, maks. 3 MB).');
+    }
 
-        $jenis = $pertama ? 'pertama' : 'bulanan';
-        $mulai = (!empty($member['aktif_sampai']) && $member['aktif_sampai'] >= date('Y-m-d'))
-            ? date('Y-m-d', strtotime($member['aktif_sampai'] . ' +1 day'))
-            : date('Y-m-d');
-        $akhir = date('Y-m-d', strtotime($mulai . ' +' . (int) $pkt['durasi_bulan'] . ' months'));
+    $jenis = $pertama ? 'pertama' : 'bulanan';
+    $mulai = (!empty($member['aktif_sampai']) && $member['aktif_sampai'] >= date('Y-m-d'))
+      ? date('Y-m-d', strtotime($member['aktif_sampai'] . ' +1 day'))
+      : date('Y-m-d');
+    $akhir = date('Y-m-d', strtotime($mulai . ' +' . (int) $pkt['durasi_bulan'] . ' months'));
 
-        $jumlah = (float) $pkt['harga'];
-        $total  = $jumlah + $biayaDaftar;
+    $jumlah = (float) $pkt['harga'];
+    $total = $jumlah + $biayaDaftar;
 
-        $ins = $koneksi->prepare(
-            "INSERT INTO pembayaran
+    $ins = $koneksi->prepare(
+      "INSERT INTO pembayaran
              (member_id, paket_id, metode_id, jenis, periode_mulai, periode_akhir, biaya_pendaftaran, jumlah, total, bukti_transfer, status, jatuh_tempo, dibuat_oleh)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'menunggu', ?, ?)"
-        );
-        $ins->bind_param(
-            'iiisssdddssi',
-            $member['id'],
-            $paketId,
-            $metodeId,
-            $jenis,
-            $mulai,
-            $akhir,
-            $biayaDaftar,
-            $jumlah,
-            $total,
-            $bukti,
-            $akhir,
-            $uid
-        );
-        $ins->execute();
-        $koneksi->commit();
+    );
+    $ins->bind_param(
+      'iiisssdddssi',
+      $member['id'],
+      $paketId,
+      $metodeId,
+      $jenis,
+      $mulai,
+      $akhir,
+      $biayaDaftar,
+      $jumlah,
+      $total,
+      $bukti,
+      $akhir,
+      $uid
+    );
+    $ins->execute();
+    $koneksi->commit();
 
-        flash('success', 'Pembayaran berhasil dikirim dan sedang menunggu verifikasi admin.');
-        go('dashboard.php');
-    } catch (Throwable $e) {
-        $koneksi->rollback();
-        error_log((string) $e);
-        // mysqli_sql_exception turunan RuntimeException, jadi harus dikecualikan.
-        $err = ($e instanceof RuntimeException && !($e instanceof mysqli_sql_exception))
-            ? $e->getMessage() : 'Pembayaran gagal diproses. Silakan coba lagi.';
-    }
+    flash('success', 'Pembayaran berhasil dikirim dan sedang menunggu verifikasi admin.');
+    go('dashboard.php');
+  } catch (Throwable $e) {
+    $koneksi->rollback();
+    error_log((string) $e);
+    // mysqli_sql_exception turunan RuntimeException, jadi harus dikecualikan.
+    $err = ($e instanceof RuntimeException && !($e instanceof mysqli_sql_exception))
+      ? $e->getMessage() : 'Pembayaran gagal diproses. Silakan coba lagi.';
+  }
 }
 ?>
 <div class="row justify-content-center">
@@ -118,7 +118,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="card-body">
         <?php if ($pertama): ?>
           <div class="alert alert-info small">
-            Pendaftaran member baru dikenakan biaya administrasi pertama sebesar <strong><?= rupiah($biayaDaftar) ?></strong> di luar harga paket.
+            Pendaftaran member baru dikenakan biaya administrasi pertama sebesar
+            <strong><?= rupiah($biayaDaftar) ?></strong> di luar harga paket.
           </div>
         <?php endif; ?>
 
@@ -145,7 +146,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <select name="metode_id" class="form-select" required>
               <?php while ($mp = $metodes->fetch_assoc()): ?>
                 <option value="<?= (int) $mp['id'] ?>">
-                  <?= e($mp['nama']) ?> <?= $mp['no_rekening'] ? '(' . e($mp['no_rekening']) . ' a.n ' . e($mp['atas_nama']) . ')' : '' ?>
+                  <?= e($mp['nama']) ?>
+                  <?= $mp['no_rekening'] ? '(' . e($mp['no_rekening']) . ' a.n ' . e($mp['atas_nama']) . ')' : '' ?>
                 </option>
               <?php endwhile; ?>
             </select>
