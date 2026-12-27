@@ -13,7 +13,7 @@ $sql = "SELECT m.id, m.no_member, m.status, m.aktif_sampai, u.nama, u.email, u.n
         WHERE 1=1";
 $params = [];
 $types = '';
-// Filter berdasarkan pencarian nama, email, atau no_member
+// Filter berdasarkan pencarian nama, email, atau no_member.
 if ($q !== '') {
   $sql .= " AND (u.nama LIKE ? OR u.email LIKE ? OR m.no_member LIKE ?)";
   $like = "%{$q}%";
@@ -47,7 +47,8 @@ $rows = $st->get_result();
       <option value="">Semua Status</option>
       <?php foreach ($statusList as $opt): ?>
         <option value="<?= $opt ?>" <?= $statusFilter === $opt ? 'selected' : '' ?>>
-          <?= ucfirst(str_replace('_', ' ', $opt)) ?></option>
+          <?= ucfirst(str_replace('_', ' ', $opt)) ?>
+        </option>
       <?php endforeach; ?>
     </select>
     <button type="submit" class="btn btn-pg btn-sm">Filter</button>

@@ -3,12 +3,13 @@ $page_title = 'Kelola Admin — Pangeran Gym';
 require_once __DIR__ . '/../../includes/header_owner.php';
 
 $rows = $koneksi->query(
-    "SELECT id, nama, email, no_hp, role, created_at
+  "SELECT id, nama, email, no_hp, role, created_at
      FROM users
      WHERE role IN ('admin','kasir')
      ORDER BY id ASC"
 );
 ?>
+//kelola akun admin.
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <h1 class="h4 fw-bold mb-0">Kelola Akun Admin</h1>
 </div>
@@ -39,7 +40,9 @@ $rows = $koneksi->query(
             </tr>
           <?php endwhile; ?>
         <?php else: ?>
-          <tr><td colspan="5" class="text-center text-secondary py-4">Belum ada akun admin.</td></tr>
+          <tr>
+            <td colspan="5" class="text-center text-secondary py-4">Belum ada akun admin.</td>
+          </tr>
         <?php endif; ?>
       </tbody>
     </table>
