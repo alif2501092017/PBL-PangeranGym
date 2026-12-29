@@ -3284,6 +3284,78 @@ body.auth-page .input-group .btn {
   vertical-align: middle;
 }
 
+.owner-shell .owner-member-toolbar {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.owner-shell .owner-member-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+}
+
+.owner-shell .owner-member-filter input {
+  width: 220px;
+}
+
+.owner-shell .owner-member-filter select {
+  width: 150px;
+}
+
+.owner-shell .owner-member-filter .form-control-sm,
+.owner-shell .owner-member-filter .form-select-sm {
+  min-height: 44px;
+}
+
+.owner-shell .owner-table-action {
+  display: inline-flex;
+  width: 100px;
+  height: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.owner-shell .owner-admin-table thead th {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.owner-shell .owner-account-form {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+@media (max-width: 767.98px) {
+  .owner-shell .owner-member-toolbar {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .owner-shell .owner-member-filter {
+    flex: 1 1 100%;
+  }
+
+  .owner-shell .owner-member-filter input {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .owner-shell .owner-member-filter select {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
 .public-world .navbar-pg .btn-outline-light:hover,
 .public-world .navbar-pg .btn-outline-light:focus,
 .public-world .navbar-pg .btn-outline-light:active {

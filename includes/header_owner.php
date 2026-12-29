@@ -14,7 +14,7 @@ $cur = $_SERVER['SCRIPT_NAME'] ?? '';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($page_title) ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="<?= e(base_url('assets/style.css')) ?>?v=20261221-rounded-buttons" rel="stylesheet">
+  <link href="<?= e(base_url('assets/style.css')) ?>?v=20261229-owner-account-ui" rel="stylesheet">
 </head>
 
 <body class="d-flex flex-column min-vh-100 owner-shell">
@@ -43,7 +43,7 @@ $cur = $_SERVER['SCRIPT_NAME'] ?? '';
           </li>
         </ul>
         <div class="d-flex align-items-center gap-2">
-          <a href="<?= e(base_url('index.php')) ?>" class="btn btn-outline-light btn-sm">Beranda</a>
+          <a href="<?= e(base_url('index.php#beranda')) ?>" class="btn btn-outline-light btn-sm">Beranda</a>
           <form method="post" action="<?= e(base_url('logout.php')) ?>" class="m-0">
             <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
             <button type="submit" class="btn btn-pg btn-sm">Keluar (<?= e($u['nama']) ?>)</button>

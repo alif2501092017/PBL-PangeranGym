@@ -6,7 +6,7 @@ $statusList = ['menunggu', 'aktif', 'jatuh_tempo', 'nonaktif'];
 $q = trim($_GET['q'] ?? '');
 $statusFilter = $_GET['status'] ?? '';
 
-$sql = "SELECT m.id, m.no_member, m.status, m.aktif_sampai, u.nama, u.email, u.no_hp, pk.nama AS nama_paket
+$sql = "SELECT m.id, m.no_member, m.status, m.aktif_sampai, u.nama, u.email, u.no_hp, u.status_akun, pk.nama AS nama_paket
         FROM members m
         JOIN users u ON u.id = m.user_id
         LEFT JOIN paket pk ON pk.id = m.paket_id
@@ -40,19 +40,22 @@ $rows = $st->get_result();
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <h1 class="h4 fw-bold mb-0">Daftar Member</h1>
-  <form method="get" class="d-flex gap-2">
-    <input type="text" name="q" class="form-control form-control-sm" placeholder="Cari nama / no member..."
-      value="<?= e($q) ?>">
-    <select name="status" class="form-select form-select-sm">
-      <option value="">Semua Status</option>
-      <?php foreach ($statusList as $opt): ?>
-        <option value="<?= $opt ?>" <?= $statusFilter === $opt ? 'selected' : '' ?>>
-          <?= ucfirst(str_replace('_', ' ', $opt)) ?>
-        </option>
-      <?php endforeach; ?>
-    </select>
-    <button type="submit" class="btn btn-pg btn-sm">Filter</button>
-  </form>
+  <div class="owner-member-toolbar">
+    <form method="get" class="owner-member-filter">
+      <input type="text" name="q" class="form-control form-control-sm" placeholder="Cari nama / no member..."
+        value="<?= e($q) ?>">
+      <select name="status" class="form-select form-select-sm">
+        <option value="">Semua Status</option>
+        <?php foreach ($statusList as $opt): ?>
+          <option value="<?= $opt ?>" <?= $statusFilter === $opt ? 'selected' : '' ?>>
+            <?= ucfirst(str_replace('_', ' ', $opt)) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+      <button type="submit" class="btn btn-pg btn-sm">Filter</button>
+    </form>
+    <a href="tambah.php" class="btn btn-pg btn-sm">Tambah Member</a>
+  </div>
 </div>
 
 <div class="card card-pg">
@@ -66,6 +69,7 @@ $rows = $st->get_result();
           <th>Paket</th>
           <th>Aktif Sampai</th>
           <th>Status</th>
+          <th class="text-end">Aksi</th>
         </tr>
       </thead>
       <tbody>
@@ -91,12 +95,28 @@ $rows = $st->get_result();
                 };
                 ?>
                 <span class="badge bg-<?= $b ?>"><?= e(ucfirst(str_replace('_', ' ', $r['status']))) ?></span>
+                <?php if ($r['status_akun'] === 'nonaktif'): ?>
+                  <span class="badge bg-dark">Diarsipkan</span>
+                <?php endif; ?>
+              </td>
+              <td class="text-end">
+                <div class="d-inline-flex align-items-center gap-1">
+                  <a href="edit.php?id=<?= (int) $r['id'] ?>" class="btn btn-outline-light btn-sm owner-table-action">Ubah</a>
+                  <?php if ($r['status_akun'] !== 'nonaktif'): ?>
+                    <form method="post" action="hapus.php" class="m-0"
+                      onsubmit="return confirm('Arsipkan member ini? Riwayat pembayaran tetap tersimpan.');">
+                      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                      <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
+                      <button type="submit" class="btn btn-outline-danger btn-sm owner-table-action">Arsipkan</button>
+                    </form>
+                  <?php endif; ?>
+                </div>
               </td>
             </tr>
           <?php endwhile; ?>
         <?php else: ?>
           <tr>
-            <td colspan="6" class="text-center text-secondary py-4">Tidak ada data member ditemukan.</td>
+            <td colspan="7" class="text-center text-secondary py-4">Tidak ada data member ditemukan.</td>
           </tr>
         <?php endif; ?>
       </tbody>
