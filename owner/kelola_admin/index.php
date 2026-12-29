@@ -16,14 +16,14 @@ $rows = $koneksi->query(
 
 <div class="card card-pg">
   <div class="table-responsive">
-    <table class="table table-pg table-hover align-middle mb-0">
+    <table class="table table-pg table-hover align-middle mb-0 owner-admin-table">
       <thead>
         <tr>
           <th>Nama</th>
           <th>Username (Email)</th>
           <th>No. HP</th>
           <th>Peran</th>
-          <th class="text-end">Aksi</th>
+          <th>Aksi</th>
         </tr>
       </thead>
       <tbody>
@@ -35,13 +35,13 @@ $rows = $koneksi->query(
               <td><?= e($r['no_hp'] ?? '-') ?></td>
               <td><span class="badge bg-secondary"><?= e(ucfirst($r['role'])) ?></span></td>
               <td class="text-end">
-                <div class="d-inline-flex gap-1">
-                  <a href="edit.php?id=<?= (int) $r['id'] ?>" class="btn btn-outline-light btn-sm">Ubah</a>
+                <div class="d-inline-flex align-items-center gap-1">
+                  <a href="edit.php?id=<?= (int) $r['id'] ?>" class="btn btn-outline-light btn-sm owner-table-action">Ubah</a>
                   <form method="post" action="hapus.php" class="m-0"
                     onsubmit="return confirm('Hapus akun admin ini?');">
                     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
                     <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
-                    <button type="submit" class="btn btn-outline-danger btn-sm">Hapus</button>
+                    <button type="submit" class="btn btn-outline-danger btn-sm owner-table-action">Hapus</button>
                   </form>
                 </div>
               </td>

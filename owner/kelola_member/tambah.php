@@ -71,7 +71,7 @@ require_once __DIR__ . '/../../includes/header_owner.php';
 
 <div class="row">
   <div class="col-lg-6">
-    <div class="card card-pg">
+    <div class="card card-pg owner-account-form">
       <div class="card-header fw-bold">Tambah Member</div>
       <div class="card-body">
         <?php if ($error): ?>
