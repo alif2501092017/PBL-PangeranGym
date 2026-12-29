@@ -53,7 +53,7 @@ $totAdmin = (int) ($koneksi->query("SELECT COUNT(*) c FROM users WHERE role IN (
     <div class="card card-pg h-100">
       <div class="card-body">
         <h2 class="h5 fw-bold">Kelola Admin</h2>
-        <p class="text-secondary small">Ubah username (Email login) dan kata sandi akun admin.</p>
+        <p class="text-secondary small">Tambah, ubah, dan hapus akun admin atau kasir.</p>
         <a href="kelola_admin/index.php" class="btn btn-pg btn-sm">Buka</a>
       </div>
     </div>
@@ -62,7 +62,7 @@ $totAdmin = (int) ($koneksi->query("SELECT COUNT(*) c FROM users WHERE role IN (
     <div class="card card-pg h-100">
       <div class="card-body">
         <h2 class="h5 fw-bold">Kelola Member</h2>
-        <p class="text-secondary small">Lihat daftar member beserta status keanggotaannya.</p>
+        <p class="text-secondary small">Tambah, ubah, arsipkan member, dan kelola status keanggotaan.</p>
         <a href="kelola_member/index.php" class="btn btn-pg btn-sm">Buka</a>
       </div>
     </div>

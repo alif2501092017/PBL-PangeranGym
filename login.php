@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pass = $_POST['password'] ?? '';
 
     $st = $koneksi->prepare(
-      "SELECT u.id, u.nama, u.password, u.role, m.status
+      "SELECT u.id, u.nama, u.password, u.role, u.status_akun, m.status
              FROM users u
              LEFT JOIN members m ON m.user_id = u.id
              WHERE " . (str_contains($id, '@') ? 'u.email = ?' : 'm.no_member = ?') . "
@@ -28,7 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $u = $st->get_result()->fetch_assoc();
 
     if ($u && password_verify($pass, $u['password'])) {
-      if ($u['role'] === 'member' && ($u['status'] ?? '') === 'nonaktif') {
+      if (($u['status_akun'] ?? '') !== 'aktif') {
+        $error = 'Akun Anda sedang nonaktif. Silakan hubungi pengelola Pangeran Gym.';
+      } elseif ($u['role'] === 'member' && ($u['status'] ?? '') === 'nonaktif') {
         $error = 'Akun member Anda sedang nonaktif. Silakan hubungi CS Pangeran Gym.';
       } else {
         login_berhasil($koneksi, $id);
@@ -73,6 +75,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php if ($msg = flash('success')): ?>
               <div class="alert alert-success py-2 small"><?= e($msg) ?></div>
+            <?php endif; ?>
+
+            <?php if ($msg = flash('error')): ?>
+              <div class="alert alert-danger py-2 small"><?= e($msg) ?></div>
             <?php endif; ?>
 
             <?php if ($error): ?>

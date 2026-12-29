@@ -51,6 +51,19 @@ function wajib_peran(array $peran, ?string $tujuan = null): void
         header('Location: ' . ($tujuan ?? base_url('login.php')));
         exit;
     }
+
+    global $koneksi;
+    $st = $koneksi->prepare('SELECT role, status_akun FROM users WHERE id = ? LIMIT 1');
+    $st->bind_param('i', $u['id']);
+    $st->execute();
+    $akun = $st->get_result()->fetch_assoc();
+    if (!$akun || $akun['role'] !== $u['role'] || $akun['status_akun'] !== 'aktif') {
+        unset($_SESSION['auth']);
+        session_regenerate_id(true);
+        flash('error', 'Sesi akun tidak lagi aktif. Silakan masuk kembali.');
+        header('Location: ' . ($tujuan ?? base_url('login.php')));
+        exit;
+    }
 }
 
 function require_role($role, ?string $redirect = null): void
