@@ -64,7 +64,7 @@ if (
           <?php endif; ?>
         </ul>
         <div class="d-flex align-items-center gap-2">
-          <a href="<?= e(base_url('index.php')) ?>" class="btn btn-outline-light btn-sm">Beranda</a>
+          <a href="<?= e(base_url('index.php#beranda')) ?>" class="btn btn-outline-light btn-sm">Beranda</a>
           <form method="post" action="<?= e(base_url('logout.php')) ?>" class="m-0">
             <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
             <button type="submit" class="btn btn-pg btn-sm">Keluar (<?= e($u['nama']) ?>)</button>
