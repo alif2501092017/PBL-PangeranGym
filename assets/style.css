@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Tema Pangeran Gym — gaya visual mengikuti template GYMPBL (Colorlib "Gym")
-   Dibangun di atas Bootstrap 5 (sama seperti PBL4), jadi seluruh class lama
-   (.navbar-pg, .card-pg, .btn-pg, .table-pg, .accent-title, dst.) tetap
-   dipakai dan otomatis ikut berganti tampilan.
-   ========================================================================== */
 
 @import url("css/font-awesome.min.css");
 @import url("css/flaticon.css");
