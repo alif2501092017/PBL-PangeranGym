@@ -2,17 +2,18 @@
 name: Pangeran Gym
 description: Fillmore-inspired modern fitness club and operational interface
 colors:
-  accent: "#e8452c"
-  accent-hover: "#b93222"
-  accent-light: "#f5d64c"
-  background: "#f3ead8"
-  background-deep: "#1b2a52"
-  surface: "#fffaf0"
-  surface-hover: "#ede4cc"
-  border: "#d4c8a8"
-  border-strong: "#1b2a52"
-  muted: "#64645c"
-  text: "#1b2a52"
+  accent: "#b8f34a"
+  accent-hover: "#8fcf2c"
+  accent-text: "#c7ff72"
+  danger: "#d91f26"
+  background: "#101010"
+  background-deep: "#090909"
+  surface: "#171717"
+  surface-hover: "#242424"
+  border: "#383838"
+  border-strong: "#777777"
+  muted: "#b0b0b0"
+  text: "#f5f5f5"
   white: "#ffffff"
 typography:
   display:
@@ -55,28 +56,28 @@ spacing:
   section: "90px"
 components:
   button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.white}"
+    backgroundColor: "{colors.white}"
+    textColor: "#111111"
     rounded: "{rounded.square}"
     padding: "9px 16px"
   button-primary-hover:
-    backgroundColor: "{colors.accent-hover}"
-    textColor: "{colors.white}"
+    backgroundColor: "#dedede"
+    textColor: "#111111"
     rounded: "{rounded.square}"
     padding: "8px 24px"
   button-outline:
     backgroundColor: "transparent"
-    textColor: "{colors.accent}"
+    textColor: "{colors.white}"
     rounded: "{rounded.square}"
     padding: "8px 24px"
   card:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
+    textColor: "{colors.white}"
     rounded: "{rounded.square}"
     padding: "24px"
   input:
-    backgroundColor: "#262626"
-    textColor: "{colors.white}"
+    backgroundColor: "#111111"
+    textColor: "{colors.text}"
     rounded: "{rounded.square}"
     padding: "8px 12px"
 ---
@@ -85,22 +86,22 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Pangeran Gym
-Colors: primary: accent #e8452c; surface: surface #fffaf0; neutral: background #f3ead8; primary-hover: accent-hover #b93222; neutral-deep: background-deep #1b2a52; border: border #d4c8a8 (+3 more in the sidecar)
+Colors: primary: accent #b8f34a; surface: surface #171717; neutral: background #101010; primary-hover: accent-hover #8fcf2c; neutral-deep: background-deep #090909; border: border #383838 (+4 more in the sidecar)
 Fonts: Barlow Condensed (display, headline, title); Barlow (body, label)
 Type sizes: display 4.4rem, headline 2.25rem, title 1.15rem, body 1rem, label 0.95rem
 Spacing: xs 8px, sm 16px, md 24px, lg 30px, xl 45px, section 90px
 Radius: square 0
 North Star: "Fillmore Handbill"
 Rules:
-- The Handbill Is a Signal Rule. Coral and sunflower identify action and proof, never decorative surface fill.
+- Lime Is the Training Signal Rule. Black, graphite, and white establish hierarchy; lime marks activity and progress, while red is reserved for danger.
 Don't:
 - Don't use orange or revive the previous orange-as-identity system on public or admin surfaces.
 - Don't add rounded pill controls, decorative gradients, glow, or floating cards.
-- Don't use broad coral or yellow backgrounds outside action, proof, or explicit priority states.
+- Don't use danger red for routine actions, navigation, or decorative accents.
 - Don't introduce another display font or a competing heading style.
 - Don't increase component depth with drop shadows when borders and tonal contrast communicate structure.
 Do:
-- Do keep coral limited to actions, priorities, urgency, and proof.
+- Do use lime for active states and progress; reserve red for danger, destructive actions, and errors.
 - Do use Barlow Condensed for compact display numbers and headings; use Barlow for controls and body copy.
 - Do preserve square corners across application controls and data regions.
 - Do use black, white, graphite, and thin borders to establish hierarchy.
