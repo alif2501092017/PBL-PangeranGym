@@ -3387,3 +3387,40 @@ body.auth-page .input-group .btn {
   background: #242424;
   color: var(--pg-accent-text) !important;
 }
+
+.public-world .public-hero .carousel-item::before {
+  background:
+    linear-gradient(90deg,
+      rgba(110, 10, 18, 0.85) 0%,
+      rgba(0, 0, 0, 0.7) 50%,
+      rgba(0, 0, 0, 0.16) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.4), transparent 55%);
+}
+
+.public-world #paket {
+  background: radial-gradient(ellipse at top,
+    rgba(217, 31, 38, 0.18), transparent 60%), #101010 !important;
+}
+
+
+.public-world .ps-item:hover,
+.public-world .info-item:hover {
+  box-shadow: 0 0 24px rgba(217, 31, 38, 0.45);
+}
+
+
+.public-world .public-hero { border-bottom: 2px solid #d91f26; }
+.public-world .footer-section h4::after { background: #d91f26; }
+
+
+.btn-danger,
+.btn-outline-danger {
+  background: rgba(217, 31, 38, 0.25);
+  border: 1px solid #d91f26;
+  color: #ffb3b6;
+}
+.btn-danger:hover,
+.btn-outline-danger:hover {
+  background: #d91f26;
+  color: #fff;
+}
